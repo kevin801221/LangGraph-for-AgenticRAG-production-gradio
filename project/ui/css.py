@@ -1,6 +1,6 @@
 custom_css = """
     /* ============================================
-       MAIN CONTAINER
+       主要容器樣式 (Main Container)
        ============================================ */
     .progress-text { 
         display: none !important;

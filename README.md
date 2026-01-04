@@ -1088,30 +1088,27 @@ The easiest way to get started:
 
 ### Option 2: Full Python Project (Recommended for Development)
 
-#### 1. Install Dependencies
+#### 1. Install dependencies with `uv`
+
+我們建議使用 [uv](https://github.com/astral-sh/uv) 來管理專案，它比傳統的 pip 快得多且更可靠。
 
 ```bash
-# Clone the repository
+# 安裝 uv (如果尚未安裝)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# 複製專案
 git clone <repo-url>
 cd agentic-rag-for-dummies
 
-# Create virtual environment (recommended)
-python -m venv venv
-
-# Activate it
-# On macOS/Linux:
-source venv/bin/activate
-# On Windows:
-.\venv\Scripts\activate
-
-# Install packages
-pip install -r requirements.txt
+# 建立虛擬環境並安裝依賴
+uv sync
 ```
 
 #### 2. Run the Application
 
 ```bash
-python app.py
+# 使用 uv 執行
+uv run project/app.py
 ```
 
 #### 3. Ask Questions

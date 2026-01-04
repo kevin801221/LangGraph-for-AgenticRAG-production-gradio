@@ -13,8 +13,11 @@ RUN useradd -m -u 1000 user
 USER user
 ENV PATH="/home/user/.local/bin:$PATH"
 WORKDIR /app
-COPY --chown=user requirements.txt .
-RUN pip install --no-cache-dir --upgrade -r requirements.txt
+# 安裝 uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+COPY --chown=user pyproject.toml requirements.txt ./
+RUN uv pip install --no-cache-dir --system -r requirements.txt
 COPY --chown=user . .
 USER root
 COPY <<EOF /app/start.sh

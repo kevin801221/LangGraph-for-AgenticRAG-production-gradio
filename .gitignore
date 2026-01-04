@@ -1,1 +1,8 @@
 .DS_Store
+.env
+.venv/
+qdrant_db/
+parent_store/
+markdown_docs/
+__pycache__/
+*.pyc
